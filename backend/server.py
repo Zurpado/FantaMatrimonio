@@ -317,6 +317,56 @@ async def get_player(username: str):
     return {"player": player, "predictions": pred.get("event_ids", []) if pred else []}
 
 
+@api_router.get("/players/{username}/profile")
+async def get_player_profile(username: str):
+    player = await db.players.find_one({"username": username}, {"_id": 0})
+    if not player:
+        raise HTTPException(status_code=404, detail="Giocatore non trovato")
+    pred = await db.predictions.find_one({"username": username}, {"_id": 0})
+    predicted_ids = set(pred.get("event_ids", []) if pred else [])
+    all_events = await db.events.find({}, {"_id": 0}).sort("triggered_at", -1).to_list(2000)
+
+    triggered_predictions = []  # events the user predicted that have been triggered (history of awarded points)
+    pending_predictions = []     # events the user predicted that haven't been triggered yet
+    missed_events = []           # events triggered but NOT predicted by user (could have earned)
+
+    for ev in all_events:
+        if ev["id"] in predicted_ids:
+            if ev.get("triggered"):
+                triggered_predictions.append(ev)
+            else:
+                pending_predictions.append(ev)
+        elif ev.get("triggered"):
+            missed_events.append(ev)
+
+    # Stats
+    total_earned = sum(e["points"] for e in triggered_predictions if e["points"] > 0)
+    total_lost = sum(e["points"] for e in triggered_predictions if e["points"] < 0)
+    pending_potential = sum(e["points"] for e in pending_predictions)
+    triggered_count = sum(1 for e in all_events if e.get("triggered"))
+    hit_rate = (len(triggered_predictions) / triggered_count * 100) if triggered_count > 0 else 0
+
+    # Player rank
+    players = await db.players.find({}, {"_id": 0}).sort("score", -1).to_list(2000)
+    rank = next((i + 1 for i, p in enumerate(players) if p["username"] == username), None)
+
+    return {
+        "player": player,
+        "rank": rank,
+        "total_players": len(players),
+        "stats": {
+            "total_earned": total_earned,
+            "total_lost": total_lost,
+            "pending_potential": pending_potential,
+            "hit_rate": round(hit_rate, 1),
+            "triggered_total": triggered_count,
+        },
+        "triggered_predictions": triggered_predictions,
+        "pending_predictions": pending_predictions,
+        "missed_events": missed_events,
+    }
+
+
 # Photos
 @api_router.post("/photos")
 async def upload_photo(

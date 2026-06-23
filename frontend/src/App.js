@@ -8,6 +8,7 @@ import Dashboard from "@/pages/Dashboard";
 import Leaderboard from "@/pages/Leaderboard";
 import Gallery from "@/pages/Gallery";
 import Admin from "@/pages/Admin";
+import Profile from "@/pages/Profile";
 import { getCurrentUser } from "@/lib/api";
 
 const Protected = ({ children }) => {
@@ -23,6 +24,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+          <Route path="/profile" element={<Protected><Profile /></Protected>} />
+          <Route path="/profile/:username" element={<Profile />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/admin" element={<Admin />} />
