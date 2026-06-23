@@ -1,0 +1,107 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy (1)",
+  "aesthetic": "Vintage botanical editorial mixed with a playful modern game. Features high-contrast elegant typography, warm earthy tones, and generous spacing.",
+  "colors": {
+    "background": {
+      "base": "#F9F8F6",
+      "alt": "#F1EBE1",
+      "surface": "#FFFFFF",
+      "glass": "rgba(255, 255, 255, 0.7)"
+    },
+    "text": {
+      "primary": "#1A2A22",
+      "secondary": "#5A7247",
+      "muted": "#8A9A92",
+      "inverse": "#F9F8F6"
+    },
+    "brand": {
+      "primary": "#C86A4C",
+      "primaryHover": "#B0563A",
+      "secondary": "#5A7247",
+      "accent": "#A8C5D6"
+    },
+    "status": {
+      "bonus": "#5A7247",
+      "malus": "#C86A4C"
+    },
+    "border": {
+      "subtle": "rgba(26, 42, 34, 0.1)",
+      "strong": "rgba(26, 42, 34, 0.3)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Cormorant Garamond', serif",
+      "body": "'Outfit', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl tracking-tighter leading-none font-semibold",
+      "h2": "text-3xl sm:text-4xl tracking-tight leading-tight font-medium",
+      "h3": "text-2xl sm:text-3xl tracking-tight leading-snug font-medium",
+      "h4": "text-xl sm:text-2xl tracking-tight leading-snug",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-wide",
+      "overline": "text-xs uppercase tracking-[0.2em] font-semibold"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');"
+    ]
+  },
+  "spacing_and_layout": {
+    "generous_padding": true,
+    "container_padding": "p-6 md:p-12",
+    "section_gap": "gap-16 md:gap-32",
+    "grid_modes": {
+      "landing": "grid-cols-1 md:grid-cols-12 gap-8",
+      "dashboard": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    }
+  },
+  "surfaces": {
+    "cards": "bg-white rounded-2xl border border-[#1A2A22]/10 shadow-[0_8px_30px_rgb(26,42,34,0.04)]",
+    "glass_header": "backdrop-blur-xl bg-white/70 border-b border-[#1A2A22]/10",
+    "bento_item": "bg-[#F1EBE1] rounded-3xl p-8 border border-[#1A2A22]/5"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#C86A4C] text-[#F9F8F6] rounded-full px-8 py-3 font-body font-medium hover:bg-[#B0563A] transition-colors shadow-sm",
+      "secondary": "bg-[#5A7247] text-[#F9F8F6] rounded-full px-8 py-3 font-body font-medium hover:bg-[#4A6237] transition-colors shadow-sm",
+      "outline": "border-2 border-[#1A2A22] text-[#1A2A22] rounded-full px-8 py-3 font-body font-medium hover:bg-[#1A2A22] hover:text-[#F9F8F6] transition-colors"
+    },
+    "inputs": {
+      "default": "bg-transparent border-b-2 border-[#1A2A22]/20 rounded-none px-0 py-3 text-2xl font-heading text-[#1A2A22] placeholder:text-[#1A2A22]/40 focus:outline-none focus:border-[#C86A4C] transition-colors"
+    },
+    "badges": {
+      "bonus": "bg-[#5A7247]/10 text-[#5A7247] px-3 py-1 rounded-full text-sm font-medium border border-[#5A7247]/20",
+      "malus": "bg-[#C86A4C]/10 text-[#C86A4C] px-3 py-1 rounded-full text-sm font-medium border border-[#C86A4C]/20"
+    }
+  },
+  "animations": {
+    "hover_lift": "hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out",
+    "marquee": "slow continuous horizontal scroll for editorial ribbons"
+  },
+  "imagery": {
+    "style": "Vintage botanical illustrations, dried flowers, romantic Italian countryside.",
+    "urls": {
+      "hero_background": "https://images.pexels.com/photos/14193117/pexels-photo-14193117.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "botanical_accent_1": "https://images.pexels.com/photos/9350685/pexels-photo-9350685.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "botanical_accent_2": "https://images.pexels.com/photos/17435490/pexels-photo-17435490.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "wildflower_field": "https://images.pexels.com/photos/9991420/pexels-photo-9991420.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "romantic_couple": "https://images.pexels.com/photos/36997964/pexels-photo-36997964.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build 'FantaMatrimonio' using the provided earthy/editorial color palette and typography.",
+    "Implement username-only login.",
+    "Include a marquee (using react-fast-marquee or CSS animation) for the editorial ribbon (e.g., 'Francesco & Marika • 6 Settembre 2026').",
+    "Use 'Cormorant Garamond' for all major headings and 'Outfit' for UI and body text.",
+    "Implement a countdown timer to September 6, 2026.",
+    "The player dashboard should allow users to pick predictions from a list of Bonus/Malus events.",
+    "Design a Live Leaderboard and a Photo Gallery.",
+    "Create an Admin area for CRUD on events and assigning points.",
+    "Style Bonus points with the green (#5A7247) and Malus points with the terracotta (#C86A4C).",
+    "Use generous spacing and overlapping elements for a premium, non-template feel.",
+    "Add 'data-testid' to all interactive elements."
+  ]
+}
