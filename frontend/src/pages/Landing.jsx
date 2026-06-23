@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 export default function Landing() {
   const [username, setUsername] = useState("");
+  const [eventPassword, setEventPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -17,9 +18,13 @@ export default function Landing() {
       toast.error("Inserisci un nome utente di almeno 2 caratteri");
       return;
     }
+    if (!eventPassword.trim()) {
+      toast.error("Inserisci la password dell'evento");
+      return;
+    }
     setLoading(true);
     try {
-      const res = await api.post("/auth/login", { username: u });
+      const res = await api.post("/auth/login", { username: u, event_password: eventPassword.trim() });
       setCurrentUser(res.data.player);
       toast.success(res.data.is_new ? `Benvenuto, ${u}! Sei in gioco.` : `Bentornato, ${u}`);
       navigate("/dashboard");
@@ -66,7 +71,7 @@ export default function Landing() {
             <h2 className="font-heading text-3xl text-[#1A2A22]">Entra in gioco</h2>
           </div>
           <p className="text-sm text-[#1A2A22]/60 mb-6">
-            Basta scegliere un nome utente. Niente password, niente email. Solo divertimento.
+            Scegli un nome utente e inserisci la <em>password dell'evento</em> che ti hanno comunicato gli sposi.
           </p>
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
@@ -79,6 +84,17 @@ export default function Landing() {
                 data-testid="landing-username-input"
                 className="w-full bg-transparent border-b-2 border-[#1A2A22]/20 rounded-none px-0 py-3 text-2xl font-heading text-[#1A2A22] placeholder:text-[#1A2A22]/30 focus:outline-none focus:border-[#C86A4C] transition-colors"
                 autoFocus
+              />
+            </div>
+            <div>
+              <label className="text-[10px] uppercase tracking-[0.3em] text-[#5A7247] mb-2 block">Password dell'evento</label>
+              <input
+                type="password"
+                value={eventPassword}
+                onChange={(e) => setEventPassword(e.target.value)}
+                placeholder="••••••••"
+                data-testid="landing-event-password-input"
+                className="w-full bg-transparent border-b-2 border-[#1A2A22]/20 rounded-none px-0 py-3 text-2xl font-heading text-[#1A2A22] placeholder:text-[#1A2A22]/30 focus:outline-none focus:border-[#C86A4C] transition-colors tracking-widest"
               />
             </div>
             <button

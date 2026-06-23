@@ -20,6 +20,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'changeme')
+EVENT_PASSWORD = os.environ.get('EVENT_PASSWORD', 'amore2026')
 EMERGENT_KEY = os.environ.get('EMERGENT_LLM_KEY')
 STORAGE_URL = "https://integrations.emergentagent.com/objstore/api/v1/storage"
 APP_NAME = "fanta-matrimonio"
@@ -76,6 +77,7 @@ class Player(BaseModel):
 
 class LoginRequest(BaseModel):
     username: str
+    event_password: str
 
 
 class AdminLoginRequest(BaseModel):
@@ -169,6 +171,8 @@ async def root():
 # Auth
 @api_router.post("/auth/login")
 async def login(req: LoginRequest):
+    if req.event_password != EVENT_PASSWORD:
+        raise HTTPException(status_code=401, detail="Password evento errata. Chiedi agli sposi!")
     username = req.username.strip()
     if not username or len(username) < 2:
         raise HTTPException(status_code=400, detail="Nome utente non valido (minimo 2 caratteri)")
